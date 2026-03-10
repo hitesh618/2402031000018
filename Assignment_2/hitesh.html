@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURORE — Fine Perfumery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Raleway:wght@200;300;400;500;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory:   #F8F3EA;
+  --champagne: #E8D9B5;
+  --gold:    #B8943F;
+  --deep-gold: #8B6914;
+  --burgundy: #4A1528;
+  --plum:    #2D0B1F;
+  --blush:   #E8C4B0;
+  --smoke:   #9C9086;
+  --white:   #FDF9F2;
+  --text:    #2C1810;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur{position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+#cur svg{display:block;}
+.cur-dot{position:fixed;width:5px;height:5px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left .05s,top .05s;}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;animation:fadein .5s ease;}
+.page.active{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ORNAMENTAL DIVIDER */
+.orn{text-align:center;margin:24px 0;color:var(--gold);font-size:18px;letter-spacing:8px;opacity:.6;}
+.orn::before,.orn::after{content:'—— ◆ ——';}
+.orn-line{display:flex;align-items:center;gap:16px;margin:20px 0;}
+.orn-line::before,.orn-line::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.orn-line span{font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:4px;color:var(--gold);white-space:nowrap;}
+
+/* BACKGROUND TEXTURE */
+.tex{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23F8F3EA'/%3E%3Ccircle cx='1' cy='1' r='.4' fill='%23E8D9B5' opacity='.4'/%3E%3C/svg%3E");}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:var(--plum);
+  height:72px;padding:0 72px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(184,148,63,.2);
+}
+.nav-logo{text-align:center;cursor:pointer;}
+.nav-logo .lg-main{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;letter-spacing:12px;color:var(--champagne);text-transform:uppercase;}
+.nav-logo .lg-sub{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-top:1px;display:block;}
+.nav-links{display:flex;gap:2px;align-items:center;}
+.nav-links a{font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(232,217,181,.45);padding:8px 16px;cursor:pointer;text-decoration:none;transition:color .25s;border-bottom:1px solid transparent;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:rgba(184,148,63,.3);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-icon{color:rgba(232,217,181,.5);font-size:17px;cursor:pointer;transition:color .25s;}
+.nav-icon:hover{color:var(--gold);}
+.nav-bag{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:var(--plum);background:var(--gold);padding:8px 18px;cursor:pointer;transition:background .2s;border:1px solid var(--gold);}
+.nav-bag:hover{background:var(--deep-gold);}
+
+/* BUTTONS */
+.btn-gold{display:inline-block;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:14px 44px;font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.btn-gold::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:-1;}
+.btn-gold:hover{color:var(--plum);}
+.btn-gold:hover::before{transform:scaleX(1);}
+.btn-fill{display:inline-block;background:var(--gold);color:var(--plum);border:1px solid var(--gold);padding:14px 44px;font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-fill:hover{background:var(--deep-gold);border-color:var(--deep-gold);}
+.btn-dark{display:inline-block;background:var(--plum);color:var(--champagne);border:1px solid rgba(184,148,63,.3);padding:14px 44px;font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-dark:hover{background:var(--burgundy);border-color:var(--gold);}
+.btn-light{display:inline-block;background:transparent;color:var(--champagne);border:1px solid rgba(232,217,181,.3);padding:14px 44px;font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-light:hover{border-color:var(--gold);color:var(--gold);}
+
+/* LABELS */
+.label{font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.label-sm{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--smoke);}
+
+/* SECTION STYLES */
+.section{padding:100px 80px;}
+.section-dark{background:var(--plum);color:var(--ivory);}
+.section-mid{background:var(--burgundy);color:var(--ivory);}
+.section-cream{background:var(--white);}
+.section-champagne{background:var(--champagne);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--plum);position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.3;}
+.hero-mist{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 80%,rgba(232,201,176,.08) 0%,transparent 70%);}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(45,11,31,.3) 0%,rgba(45,11,31,.65) 50%,rgba(45,11,31,.92) 100%);}
+.hero-deco{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;}
+.hero-deco::before{content:'';position:absolute;top:40px;left:80px;right:80px;bottom:40px;border:1px solid rgba(184,148,63,.12);}
+.hero-deco::after{content:'';position:absolute;top:52px;left:92px;right:92px;bottom:52px;border:1px solid rgba(184,148,63,.06);}
+.hero-content{position:relative;z-index:2;padding:0 80px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-eyebrow{font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:8px;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:16px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+.hero-title{font-family:'Playfair Display',serif;font-size:92px;font-weight:400;color:var(--champagne);line-height:.95;margin-bottom:32px;letter-spacing:2px;}
+.hero-title em{font-style:italic;color:var(--blush);}
+.hero-desc{font-size:15px;color:rgba(232,217,181,.55);line-height:1.9;font-weight:300;max-width:440px;margin-bottom:44px;}
+.hero-btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.hero-right{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;}
+.hero-bottle{width:100%;max-width:340px;aspect-ratio:3/4;background:rgba(232,217,181,.04);border:1px solid rgba(184,148,63,.1);display:flex;align-items:center;justify-content:center;position:relative;}
+.hero-bottle img{width:100%;height:100%;object-fit:cover;opacity:.85;mix-blend-mode:luminosity;}
+.hero-bottle::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,rgba(184,148,63,.1) 0%,transparent 50%,rgba(184,148,63,.05) 100%);}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;}
+.hero-scroll span{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;color:rgba(184,148,63,.5);}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrl 2s ease-in-out infinite;}
+@keyframes scrl{0%,100%{opacity:.3;transform:scaleY(.5);transform-origin:top;}50%{opacity:1;transform:scaleY(1);}}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--gold);overflow:hidden;padding:14px 0;}
+.marquee-inner{display:inline-flex;animation:mar 28s linear infinite;}
+.mar-item{font-family:'IM Fell English SC',serif;font-size:13px;letter-spacing:5px;color:var(--plum);padding:0 40px;opacity:.8;}
+.mar-sep{color:var(--plum);padding:0 12px;opacity:.4;font-size:16px;}
+@keyframes mar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* PRODUCT CARDS */
+.prod-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;}
+.prod-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;}
+.prod-card{cursor:pointer;transition:transform .4s ease;}
+.prod-card:hover{transform:translateY(-8px);}
+.prod-img{aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--plum);}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s;}
+.prod-card:hover .prod-img img{transform:scale(1.05);opacity:.9;}
+.prod-badge{position:absolute;top:16px;left:0;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;z-index:2;}
+.badge-new{background:var(--gold);color:var(--plum);}
+.badge-ltd{background:var(--burgundy);color:var(--champagne);border:1px solid rgba(184,148,63,.3);}
+.prod-wish{position:absolute;top:14px;right:14px;width:34px;height:34px;background:rgba(45,11,31,.7);border:1px solid rgba(184,148,63,.2);color:var(--champagne);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;border-radius:50%;}
+.prod-card:hover .prod-wish{opacity:1;}
+.prod-info{padding:20px 4px 8px;}
+.prod-family{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.prod-name{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--text);line-height:1.2;margin-bottom:10px;}
+.prod-name-w{color:var(--champagne);}
+.prod-notes{font-size:12px;color:var(--smoke);font-weight:300;margin-bottom:12px;letter-spacing:.5px;}
+.prod-bottom{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{font-size:16px;font-weight:500;color:var(--text);}
+.prod-price-w{color:var(--champagne);}
+.prod-price s{color:var(--smoke);font-weight:300;margin-right:6px;font-size:13px;}
+.prod-price .sale-p{color:var(--gold);}
+.size-dots{display:flex;gap:5px;}
+.size-dot{width:22px;height:22px;border:1px solid rgba(184,148,63,.25);font-family:'IM Fell English SC',serif;font-size:9px;color:var(--smoke);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;}
+.size-dot:hover,.size-dot.on{border-color:var(--gold);background:var(--gold);color:var(--plum);}
+
+/* COLLECTION GRID */
+.col-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:3px;margin-top:56px;}
+.col-side{display:flex;flex-direction:column;gap:3px;}
+.col-card{position:relative;overflow:hidden;cursor:pointer;}
+.col-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .3s;}
+.col-card:hover img{transform:scale(1.04);filter:brightness(.7);}
+.col-card.main{aspect-ratio:5/6;}
+.col-card.half{aspect-ratio:5/3;}
+.col-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(45,11,31,.88) 0%,rgba(45,11,31,.2) 50%,transparent 75%);}
+.col-info{position:absolute;bottom:0;left:0;right:0;padding:32px;}
+.col-tag{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.col-info h3{font-family:'Playfair Display',serif;font-size:32px;font-style:italic;color:var(--champagne);line-height:1.1;}
+.col-info p{font-size:12px;color:rgba(232,217,181,.55);margin-top:6px;font-weight:300;}
+
+/* FEATURE ROW */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(184,148,63,.15);}
+.feat-item{padding:44px 32px;border-right:1px solid rgba(184,148,63,.08);border-bottom:1px solid rgba(184,148,63,.08);text-align:center;}
+.feat-item:nth-child(4){border-right:none;}
+.feat-icon{font-size:28px;margin-bottom:14px;display:block;}
+.feat-item h4{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;margin-bottom:10px;}
+.feat-item p{font-size:12px;color:var(--smoke);line-height:1.7;font-weight:300;}
+.feat-item h4.w{color:var(--champagne);}
+.feat-item p.w{color:rgba(232,217,181,.45);}
+
+/* TESTIMONIALS */
+.test-card{border:1px solid rgba(184,148,63,.15);padding:36px;position:relative;background:rgba(255,255,255,.4);}
+.test-card::before{content:'❝';position:absolute;top:20px;left:28px;font-size:48px;color:rgba(184,148,63,.1);font-family:serif;line-height:1;}
+.test-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--text);line-height:1.9;margin-bottom:24px;padding-top:16px;}
+.test-author{display:flex;align-items:center;gap:14px;}
+.test-av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);filter:sepia(20%);}
+.test-nm{font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:2px;color:var(--text);text-transform:uppercase;}
+.test-role{font-size:11px;color:var(--smoke);margin-top:2px;font-weight:300;}
+.stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:14px;}
+
+/* NOTES BAR */
+.notes-bar{display:flex;gap:0;border:1px solid rgba(184,148,63,.15);margin-top:16px;}
+.note-item{flex:1;padding:20px;text-align:center;border-right:1px solid rgba(184,148,63,.1);}
+.note-item:last-child{border-right:none;}
+.note-item:hover{background:rgba(184,148,63,.05);}
+.note-icon{font-size:22px;display:block;margin-bottom:6px;}
+.note-type{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:4px;}
+.note-name{font-size:12px;color:var(--smoke);font-weight:300;}
+
+/* FORMS */
+.form-group{margin-bottom:22px;}
+.form-label{display:block;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;color:var(--smoke);}
+.form-label-d{color:rgba(232,217,181,.4);}
+.form-input{width:100%;padding:13px 16px;border:1px solid rgba(184,148,63,.2);background:transparent;font-size:14px;font-family:'Raleway',sans-serif;font-weight:300;color:var(--text);transition:border-color .25s;outline:none;border-radius:0;}
+.form-input:focus{border-color:var(--gold);}
+.form-input-d{border-color:rgba(184,148,63,.15);color:var(--ivory);}
+.form-input-d::placeholder{color:rgba(232,217,181,.2);}
+.form-input-d:focus{border-color:var(--gold);}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+/* FOOTER */
+footer{background:var(--plum);color:var(--ivory);padding:80px 80px 32px;border-top:1px solid rgba(184,148,63,.15);}
+.foot-ornament{text-align:center;margin-bottom:56px;color:var(--gold);font-size:14px;letter-spacing:6px;opacity:.4;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid rgba(184,148,63,.08);}
+.foot-logo{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;letter-spacing:10px;color:var(--champagne);margin-bottom:6px;}
+.foot-logo span{color:var(--gold);}
+.foot-tagline{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:5px;color:var(--gold);margin-bottom:16px;display:block;}
+.foot-desc{font-size:13px;color:rgba(232,217,181,.35);line-height:1.9;font-weight:300;}
+.foot-social{display:flex;gap:10px;margin-top:24px;}
+.s-btn{width:36px;height:36px;border:1px solid rgba(184,148,63,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .2s;color:rgba(232,217,181,.4);}
+.s-btn:hover{border-color:var(--gold);color:var(--gold);}
+footer h5{font-family:'IM Fell English SC',serif;font-size:10px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+footer ul{list-style:none;}
+footer ul li{margin-bottom:12px;}
+footer ul li a{color:rgba(232,217,181,.35);font-size:13px;font-weight:300;cursor:pointer;text-decoration:none;transition:color .2s;}
+footer ul li a:hover{color:var(--gold);}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;}
+.foot-bottom p{font-size:11px;color:rgba(232,217,181,.18);font-family:'IM Fell English SC',serif;letter-spacing:1px;}
+
+/* CART */
+.cart-item{display:flex;gap:24px;padding:28px 0;border-bottom:1px solid rgba(184,148,63,.1);}
+.cart-img-w{width:96px;height:120px;flex-shrink:0;overflow:hidden;background:var(--plum);}
+.cart-img-w img{width:100%;height:100%;object-fit:cover;display:block;}
+.c-name{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin-bottom:4px;}
+.c-meta{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:var(--smoke);text-transform:uppercase;}
+.c-price{font-size:17px;font-weight:500;margin-top:10px;}
+.qty-ctrl{display:flex;align-items:center;border:1px solid rgba(184,148,63,.2);width:fit-content;margin-top:14px;}
+.q-btn{width:36px;height:36px;border:none;background:transparent;font-size:18px;cursor:pointer;color:var(--gold);transition:background .15s;}
+.q-btn:hover{background:rgba(184,148,63,.08);}
+.q-val{width:44px;text-align:center;font-size:14px;font-weight:500;border:none;outline:none;background:transparent;font-family:'Raleway',sans-serif;}
+.order-box{background:var(--plum);color:var(--ivory);padding:36px;border:1px solid rgba(184,148,63,.15);}
+.order-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(184,148,63,.07);font-size:14px;}
+.order-row.total{border-bottom:none;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;padding-top:18px;}
+
+/* PRODUCT DETAIL */
+.pd-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:85vh;}
+.pd-gallery-wrap{background:var(--plum);display:grid;grid-template-columns:70px 1fr;gap:2px;}
+.pd-thumbs{display:flex;flex-direction:column;gap:2px;}
+.pd-thumb{aspect-ratio:2/3;overflow:hidden;cursor:pointer;opacity:.4;transition:opacity .25s;}
+.pd-thumb.on,.pd-thumb:hover{opacity:1;}
+.pd-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.pd-main{overflow:hidden;}
+.pd-main img{width:100%;height:100%;object-fit:cover;display:block;}
+.pd-info{padding:64px 56px;background:var(--white);display:flex;flex-direction:column;justify-content:center;}
+.pd-house{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:5px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;}
+.pd-title{font-family:'Playfair Display',serif;font-size:52px;font-style:italic;font-weight:400;line-height:1.05;margin-bottom:4px;}
+.pd-sub{font-size:13px;color:var(--smoke);margin-bottom:20px;font-weight:300;letter-spacing:.5px;}
+.pd-price-row{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.pd-price{font-family:'Playfair Display',serif;font-size:32px;font-weight:400;}
+.pd-div{width:100%;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:24px 0;opacity:.3;}
+.sz-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.sz-b{padding:10px 18px;border:1px solid rgba(184,148,63,.2);background:transparent;font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:2px;cursor:pointer;transition:all .2s;color:var(--smoke);}
+.sz-b:hover,.sz-b.on{border-color:var(--gold);background:var(--gold);color:var(--plum);}
+.add-row{display:flex;gap:12px;margin-top:28px;}
+.spec-accord{margin-top:20px;border-top:1px solid rgba(184,148,63,.12);}
+.accord-item{border-bottom:1px solid rgba(184,148,63,.12);}
+.accord-head{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;font-family:'IM Fell English SC',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text);}
+.accord-body{font-size:13px;color:var(--smoke);line-height:1.8;padding-bottom:14px;font-weight:300;}
+
+/* CHECKOUT */
+.steps-bar{background:var(--plum);padding:0 80px;border-bottom:1px solid rgba(184,148,63,.1);}
+.steps{display:flex;}
+.step{display:flex;align-items:center;gap:12px;padding:20px 28px;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(232,217,181,.3);border-bottom:2px solid transparent;}
+.step.done{color:var(--gold);border-bottom-color:var(--gold);}
+.step-num{width:26px;height:26px;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px;border-radius:50%;}
+
+/* GALLERY */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:40px;}
+.gal-item{overflow:hidden;cursor:pointer;position:relative;}
+.gal-item.tall{grid-row:span 2;}
+.gal-item img{width:100%;display:block;height:100%;object-fit:cover;transition:transform .5s,filter .3s;filter:sepia(15%) brightness(.88);}
+.gal-item:hover img{transform:scale(1.05);filter:sepia(5%) brightness(.75);}
+.gal-over{position:absolute;inset:0;display:flex;align-items:flex-end;padding:24px;opacity:0;transition:opacity .3s;background:rgba(45,11,31,.45);}
+.gal-item:hover .gal-over{opacity:1;}
+.gal-lbl{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--champagne);}
+
+/* ABOUT */
+.about-split{display:grid;grid-template-columns:1fr 1fr;min-height:85vh;}
+.about-vis{position:relative;overflow:hidden;}
+.about-vis img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(25%) brightness(.7);}
+.about-vis::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(45,11,31,.6) 0%,rgba(45,11,31,.1) 100%);}
+.about-text{padding:80px 72px;background:var(--plum);display:flex;flex-direction:column;justify-content:center;}
+.big-letter{font-family:'Playfair Display',serif;font-size:220px;font-style:italic;color:rgba(184,148,63,.04);position:absolute;right:-20px;bottom:-40px;line-height:1;pointer-events:none;letter-spacing:-5px;}
+
+/* CONTACT */
+.contact-split{background:var(--plum);padding:80px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.store-entry{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid rgba(184,148,63,.08);}
+.store-icon{font-size:20px;width:44px;height:44px;border:1px solid rgba(184,148,63,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);}
+.store-entry h4{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--champagne);margin-bottom:4px;}
+.store-entry p{font-size:13px;color:rgba(232,217,181,.4);line-height:1.7;font-weight:300;}
+
+/* AUTH */
+.auth-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 72px);}
+.auth-visual{position:relative;overflow:hidden;}
+.auth-visual img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(20%) brightness(.55);}
+.auth-over{position:absolute;inset:0;background:linear-gradient(135deg,rgba(45,11,31,.85) 0%,rgba(45,11,31,.3) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:64px;}
+.auth-over h2{font-family:'Playfair Display',serif;font-style:italic;font-size:64px;color:var(--champagne);line-height:.95;margin-bottom:14px;}
+.auth-over h2 em{color:var(--gold);font-style:italic;}
+.auth-over p{font-size:14px;color:rgba(232,217,181,.45);font-weight:300;max-width:320px;line-height:1.8;}
+.auth-form-panel{background:var(--white);padding:80px 72px;display:flex;flex-direction:column;justify-content:center;}
+
+/* NEWSLETTER */
+.newsletter{background:var(--burgundy);padding:80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;border-top:1px solid rgba(184,148,63,.12);}
+.newsletter h2{font-family:'Playfair Display',serif;font-style:italic;font-size:52px;color:var(--champagne);line-height:1.05;}
+.newsletter h2 em{color:var(--gold);}
+.nl-sub{font-size:14px;color:rgba(232,217,181,.45);font-weight:300;margin-top:12px;line-height:1.7;}
+.nl-form{display:flex;border:1px solid rgba(184,148,63,.25);overflow:hidden;margin-bottom:12px;}
+.nl-form input{flex:1;padding:14px 20px;border:none;background:transparent;font-family:'Raleway',sans-serif;font-size:14px;color:var(--ivory);outline:none;font-weight:300;}
+.nl-form input::placeholder{color:rgba(232,217,181,.25);}
+.nl-form button{padding:14px 28px;background:var(--gold);color:var(--plum);border:none;font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;cursor:pointer;text-transform:uppercase;transition:background .2s;}
+.nl-form button:hover{background:var(--deep-gold);}
+
+/* PAGE NAV */
+#pg-nav{position:fixed;bottom:20px;right:20px;z-index:9999;background:var(--plum);border:1px solid rgba(184,148,63,.2);padding:18px 16px;min-width:170px;}
+#pg-nav::before{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);}
+#pg-nav p{font-family:'IM Fell English SC',serif;color:rgba(232,217,181,.2);font-size:9px;letter-spacing:4px;text-transform:uppercase;text-align:center;margin-bottom:12px;}
+#pg-nav button{display:block;width:100%;background:transparent;color:rgba(232,217,181,.4);border:none;padding:5px 8px;cursor:pointer;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:2px;text-align:left;text-transform:uppercase;transition:color .15s;}
+#pg-nav button:hover{color:var(--gold);}
+#pg-nav button.cur{color:var(--gold);}
+
+/* BREADCRUMB */
+.breadcrumb{background:var(--plum);padding:14px 80px;display:flex;gap:12px;align-items:center;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid rgba(184,148,63,.08);}
+.breadcrumb a{color:rgba(232,217,181,.3);cursor:pointer;transition:color .2s;}
+.breadcrumb a:hover{color:var(--gold);}
+.breadcrumb span{color:rgba(232,217,181,.6);}
+.bc-sep{color:rgba(184,148,63,.25);}
+
+/* CTA STRIP */
+.cta-strip{background:var(--plum);padding:72px 80px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(184,148,63,.1);}
+.cta-strip h2{font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--champagne);line-height:1.1;max-width:520px;}
+.cta-strip h2 em{color:var(--gold);}
+
+/* FILTER */
+.filter-row{display:flex;gap:0;border-bottom:1px solid rgba(184,148,63,.1);}
+.f-btn{padding:12px 22px;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:all .2s;color:rgba(184,148,63,.4);}
+.f-btn.on,.f-btn:hover{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* SCENT WHEEL */
+.scent-wheel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.scent-tag{font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:2px;padding:6px 14px;border:1px solid rgba(184,148,63,.2);color:var(--smoke);cursor:pointer;transition:all .2s;}
+.scent-tag:hover,.scent-tag.on{border-color:var(--gold);color:var(--gold);background:rgba(184,148,63,.05);}
+</style>
+</head>
+<body>
+
+<div id="cur">
+  <svg width="32" height="32" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="rgba(184,148,63,.35)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="1.5" fill="#B8943F"/>
+    <line x1="16" y1="2" x2="16" y2="8" stroke="rgba(184,148,63,.4)" stroke-width=".8"/>
+    <line x1="16" y1="24" x2="16" y2="30" stroke="rgba(184,148,63,.4)" stroke-width=".8"/>
+    <line x1="2" y1="16" x2="8" y2="16" stroke="rgba(184,148,63,.4)" stroke-width=".8"/>
+    <line x1="24" y1="16" x2="30" y2="16" stroke="rgba(184,148,63,.4)" stroke-width=".8"/>
+  </svg>
+</div>
+<div class="cur-dot"></div>
+
+<div id="pg-nav">
+  <p>Aurore</p>
+  <button onclick="goTo('home')" class="cur">I · Home</button>
+  <button onclick="goTo('shop')">II · Boutique</button>
+  <button onclick="goTo('product')">III · Fragrance</button>
+  <button onclick="goTo('cart')">IV · Bag</button>
+  <button onclick="goTo('checkout')">V · Checkout</button>
+  <button onclick="goTo('gallery')">VI · Atelier</button>
+  <button onclick="goTo('about')">VII · Maison</button>
+  <button onclick="goTo('contact')">VIII · Contact</button>
+  <button onclick="goTo('login')">IX · Sign In</button>
+  <button onclick="goTo('register')">X · Register</button>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE I · HOME
+══════════════════════ -->
+<div id="page-home" class="page active">
+  <nav>
+    <div class="nav-links">
+      <a onclick="goTo('home')" class="active">Home</a>
+      <a onclick="goTo('shop')">Boutique</a>
+      <a onclick="goTo('gallery')">Atelier</a>
+    </div>
+    <div class="nav-logo" onclick="goTo('home')">
+      <div class="lg-main">Aurore</div>
+      <span class="lg-sub">Maison de Parfum · Since 1998</span>
+    </div>
+    <div class="nav-right">
+      <a onclick="goTo('about')" class="nav-links" style="color:rgba(232,217,181,.45);font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;cursor:pointer;text-decoration:none;padding:8px 16px;transition:color .25s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(232,217,181,.45)'">Maison</a>
+      <span class="nav-icon" onclick="goTo('login')">◈</span>
+      <span class="nav-bag" onclick="goTo('cart')">Bag · 2</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=1800&q=85');"></div>
+    <div class="hero-mist"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-eyebrow">New Collection · Saisons Secrètes</div>
+        <h1 class="hero-title">
+          The<br>
+          <em>Art of</em><br>
+          Memory.
+        </h1>
+        <p class="hero-desc">Each AURORE fragrance is an olfactory poem — composed by master perfumers in Grasse, bottled in hand-blown crystal, and worn by those who understand that scent is the purest form of expression.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="goTo('shop')">Explore the Collection</button>
+          <button class="btn-light" onclick="goTo('about')">Our Maison</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-bottle">
+          <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=700&q=85" alt="Aurore signature bottle">
+        </div>
+        <div style="text-align:center;">
+          <span class="label-sm">New · Saisons Secrètes</span>
+          <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--champagne);margin-top:4px;">La Brume du Matin</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span class="mar-item">Handcrafted in Grasse</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Free Engraving</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Complimentary Gift Wrapping</span><span class="mar-sep">✦</span>
+      <span class="mar-item">New Saisons Secrètes Collection</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Maison AURORE · Est. 1998</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Handcrafted in Grasse</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Free Engraving</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Complimentary Gift Wrapping</span><span class="mar-sep">✦</span>
+      <span class="mar-item">New Saisons Secrètes Collection</span><span class="mar-sep">✦</span>
+      <span class="mar-item">Maison AURORE · Est. 1998</span><span class="mar-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <div class="section section-dark">
+    <span class="label">Our Collections</span>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0;">
+      <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:56px;color:var(--champagne);line-height:1.05;">Curated for the<br>Discerning Soul</h2>
+      <button class="btn-light" onclick="goTo('shop')">View All</button>
+    </div>
+    <div class="col-grid">
+      <div class="col-card main" onclick="goTo('shop')">
+        <img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=900&q=80" alt="">
+        <div class="col-over"></div>
+        <div class="col-info"><span class="col-tag">Signature Collection</span><h3>Les Nocturnes</h3><p>Deep, smoky evenings in amber and oud</p></div>
+      </div>
+      <div class="col-side">
+        <div class="col-card half" onclick="goTo('shop')">
+          <img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=600&q=80" alt="">
+          <div class="col-over"></div>
+          <div class="col-info"><span class="col-tag">Limited Edition</span><h3>Saisons Secrètes</h3><p>The four seasons captured in crystal</p></div>
+        </div>
+        <div class="col-card half" onclick="goTo('shop')">
+          <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&q=80" alt="">
+          <div class="col-over"></div>
+          <div class="col-info"><span class="col-tag">Floral Edit</span><h3>Jardin de Nuit</h3><p>Midnight-blooming flowers from Grasse</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW ARRIVALS -->
+  <div class="section section-cream">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0;">
+      <div><span class="label">Nouveautés</span><h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;line-height:1.05;">New Arrivals</h2></div>
+      <button class="btn-fill" onclick="goTo('shop')">All Fragrances</button>
+    </div>
+    <div class="prod-grid-4">
+      <div class="prod-card" onclick="goTo('product')">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=500&q=80" alt=""><span class="prod-badge badge-new">New</span><button class="prod-wish">♡</button></div>
+        <div class="prod-info"><div class="prod-family">Saisons Secrètes</div><div class="prod-name">La Brume du Matin</div><div class="prod-notes">Fig · White Tea · Neroli</div><div class="prod-bottom"><div class="prod-price">₹12,500</div></div></div>
+      </div>
+      <div class="prod-card" onclick="goTo('product')">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=500&q=80" alt=""><span class="prod-badge badge-ltd">Limited</span><button class="prod-wish">♡</button></div>
+        <div class="prod-info"><div class="prod-family">Les Nocturnes</div><div class="prod-name">Minuit Absolu</div><div class="prod-notes">Oud · Amber · Vetiver</div><div class="prod-bottom"><div class="prod-price"><s>₹18,000</s> <span class="sale-p">₹14,400</span></div></div></div>
+      </div>
+      <div class="prod-card" onclick="goTo('product')">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=500&q=80" alt=""><button class="prod-wish">♡</button></div>
+        <div class="prod-info"><div class="prod-family">Jardin de Nuit</div><div class="prod-name">Rose Fantôme</div><div class="prod-notes">Rose · Peach · Musk</div><div class="prod-bottom"><div class="prod-price">₹9,800</div></div></div>
+      </div>
+      <div class="prod-card" onclick="goTo('product')">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500&q=80" alt=""><span class="prod-badge badge-new">New</span><button class="prod-wish">♡</button></div>
+        <div class="prod-info"><div class="prod-family">Les Nocturnes</div><div class="prod-name">Encens Sacré</div><div class="prod-notes">Frankincense · Cedar · Benzoin</div><div class="prod-bottom"><div class="prod-price">₹16,200</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND STATEMENT -->
+  <div style="background:var(--champagne);padding:100px 80px;display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-40px;right:-40px;width:400px;height:400px;border:1px solid rgba(184,148,63,.15);border-radius:50%;pointer-events:none;"></div>
+    <div style="position:absolute;top:20px;right:20px;width:300px;height:300px;border:1px solid rgba(184,148,63,.1);border-radius:50%;pointer-events:none;"></div>
+    <div>
+      <span class="label">Philosophy</span>
+      <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;color:var(--text);line-height:1.05;">"Scent is the language of the soul."</h2>
+    </div>
+    <div>
+      <p style="font-size:16px;color:rgba(44,24,16,.65);line-height:1.9;margin-bottom:32px;font-weight:300;">We believe a fragrance is not a product — it is a private universe. At AURORE, each scent is composed over three to five years by a master parfumeur who treats smell as an art form, layering memory, emotion, and landscape into a single bottle. Our raw materials are sourced only from ethical, sustainable farms across Grasse, Bulgaria, Madagascar, and Kerala.</p>
+      <div style="display:flex;gap:40px;margin-bottom:36px;">
+        <div><strong style="font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--text);display:block;">127</strong><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--smoke);">Rare Ingredients</span></div>
+        <div><strong style="font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--text);display:block;">25</strong><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--smoke);">Years of Craft</span></div>
+        <div><strong style="font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--text);display:block;">48</strong><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--smoke);">Compositions</span></div>
+      </div>
+      <button class="btn-dark" onclick="goTo('about')">Our Story →</button>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section section-dark" style="padding-top:0;padding-bottom:0;">
+    <div class="feat-grid">
+      <div class="feat-item"><span class="feat-icon">🌸</span><h4 style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--champagne);">Natural Ingredients</h4><p style="color:rgba(232,217,181,.45);font-size:12px;line-height:1.7;">Only ethically-sourced botanical raw materials from the world's finest farms</p></div>
+      <div class="feat-item"><span class="feat-icon">✦</span><h4 style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--champagne);">Master Perfumers</h4><p style="color:rgba(232,217,181,.45);font-size:12px;line-height:1.7;">Each composition is crafted over years by certified Grasse-trained noses</p></div>
+      <div class="feat-item"><span class="feat-icon">◈</span><h4 style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--champagne);">Crystal Flacons</h4><p style="color:rgba(232,217,181,.45);font-size:12px;line-height:1.7;">Hand-blown lead crystal bottles individually numbered and signed by our glassmaker</p></div>
+      <div class="feat-item"><span class="feat-icon">🎁</span><h4 style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--champagne);">Bespoke Gifting</h4><p style="color:rgba(232,217,181,.45);font-size:12px;line-height:1.7;">Complimentary calligraphed card, satin ribbon, and lacquered keepsake box</p></div>
+    </div>
+  </div>
+
+  <!-- BESTSELLERS -->
+  <div class="section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0;">
+      <div><span class="label">Most Cherished</span><h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;line-height:1.05;">Bestsellers</h2></div>
+      <button class="btn-fill" onclick="goTo('shop')">View All</button>
+    </div>
+    <div class="prod-grid-3">
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=600&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Les Nocturnes · No. 1</div><div class="prod-name">Minuit Absolu</div><div class="prod-notes">Oud · Labdanum · Black Rose</div><div class="prod-bottom"><div class="prod-price">₹14,400</div></div></div></div>
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Saisons Secrètes · No. 2</div><div class="prod-name">La Brume du Matin</div><div class="prod-notes">Fig · Bergamot · White Tea</div><div class="prod-bottom"><div class="prod-price">₹12,500</div></div></div></div>
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=600&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Jardin de Nuit · No. 3</div><div class="prod-name">Rose Fantôme</div><div class="prod-notes">Centifolia Rose · Iris · Sandalwood</div><div class="prod-bottom"><div class="prod-price">₹9,800</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section section-cream">
+    <span class="label">Voices</span>
+    <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;margin-bottom:56px;line-height:1.05;">What Our Patrons Say</h2>
+    <div class="prod-grid-3">
+      <div class="test-card"><div class="stars">★★★★★</div><p class="test-quote">"Minuit Absolu is the most extraordinary fragrance I have ever encountered. It evolves on my skin through the hours like a story being told."</p><div class="test-author"><img class="test-av" src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&q=80" alt=""><div><div class="test-nm">Ananya Krishnan</div><div class="test-role">Collector · Chennai</div></div></div></div>
+      <div class="test-card"><div class="stars">★★★★★</div><p class="test-quote">"I have worn La Brume du Matin every morning for two years. Each time it surprises me. That is the mark of a truly great perfume."</p><div class="test-author"><img class="test-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt=""><div><div class="test-nm">Vikram Rao</div><div class="test-role">Architect · Mumbai</div></div></div></div>
+      <div class="test-card"><div class="stars">★★★★★</div><p class="test-quote">"The bottle alone is a work of art. AURORE understands that luxury begins before the first spray — it is in every detail of the experience."</p><div class="test-author"><img class="test-av" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt=""><div><div class="test-nm">Arjun Mehta</div><div class="test-role">Connoisseur · Delhi</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div>
+      <span class="label" style="color:var(--gold);">Correspondence</span>
+      <h2>Stay in <em>Perfumed</em> Company</h2>
+      <p class="nl-sub">Join the AURORE circle for first access to new compositions, private events, and the art of living beautifully.</p>
+    </div>
+    <div>
+      <div class="nl-form"><input type="email" placeholder="Your email address"><button>Subscribe</button></div>
+      <p style="font-size:12px;color:rgba(232,217,181,.25);font-weight:300;">We write only when we have something beautiful to share.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-ornament">◆ ◇ ◆ ◇ ◆</div>
+    <div class="foot-grid">
+      <div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry for those who believe that the finest things in life are felt, not merely seen.</p><div class="foot-social"><div class="s-btn">◈</div><div class="s-btn">✦</div><div class="s-btn">◉</div><div class="s-btn">▷</div></div></div>
+      <div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">New Arrivals</a></li><li><a onclick="goTo('shop')">Les Nocturnes</a></li><li><a onclick="goTo('shop')">Jardin de Nuit</a></li><li><a onclick="goTo('shop')">Saisons Secrètes</a></li><li><a onclick="goTo('shop')">Gift Sets</a></li></ul></div>
+      <div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li><li><a onclick="goTo('gallery')">Atelier</a></li><li><a onclick="goTo('contact')">Contact</a></li><li><a>Sustainability</a></li><li><a>Press</a></li></ul></div>
+      <div><h5>Service</h5><ul><li><a>Fragrance Guide</a></li><li><a>Shipping</a></li><li><a>Returns</a></li><li><a>Gifting</a></li><li><a>Engraving</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p><p>Handcrafted in Grasse, France · Shipped from Mumbai</p></div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE II · BOUTIQUE
+══════════════════════ -->
+<div id="page-shop" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')" class="active">Boutique</a><a onclick="goTo('gallery')">Atelier</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><a onclick="goTo('about')" style="color:rgba(232,217,181,.45);font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;cursor:pointer;text-decoration:none;padding:8px 16px;transition:color .25s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(232,217,181,.45)'">Maison</a><span class="nav-icon" onclick="goTo('login')">◈</span><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+
+  <div style="background:var(--plum);padding:72px 80px;position:relative;overflow:hidden;">
+    <div style="position:absolute;right:80px;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-style:italic;font-size:160px;color:rgba(184,148,63,.04);line-height:1;pointer-events:none;">Boutique</div>
+    <span class="label">The Collection</span>
+    <h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:72px;color:var(--champagne);line-height:1;position:relative;z-index:1;">Our Fragrances</h1>
+    <p style="font-size:14px;color:rgba(232,217,181,.4);margin-top:12px;font-weight:300;">48 compositions · Crafted in Grasse</p>
+  </div>
+
+  <div style="background:var(--white);padding:40px 80px;">
+    <div style="display:flex;gap:48px;align-items:start;">
+      <!-- Sidebar -->
+      <div style="width:220px;flex-shrink:0;">
+        <div style="margin-bottom:32px;">
+          <h4 style="font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Collection</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" checked style="accent-color:var(--gold);"> Les Nocturnes (16)</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" style="accent-color:var(--gold);"> Jardin de Nuit (14)</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" style="accent-color:var(--gold);"> Saisons Secrètes (8)</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" style="accent-color:var(--gold);"> Gift Sets (10)</label>
+          </div>
+        </div>
+        <div class="orn-line"><span>✦</span></div>
+        <div style="margin-bottom:32px;margin-top:20px;">
+          <h4 style="font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Olfactory Family</h4>
+          <div class="scent-wheel">
+            <div class="scent-tag on">Woody</div><div class="scent-tag">Floral</div><div class="scent-tag">Oriental</div><div class="scent-tag">Fresh</div><div class="scent-tag">Chypre</div><div class="scent-tag">Fougère</div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Price</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" style="accent-color:var(--gold);"> Under ₹8,000</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" checked style="accent-color:var(--gold);"> ₹8,000 – ₹15,000</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;font-weight:300;color:var(--smoke);"><input type="checkbox" style="accent-color:var(--gold);"> ₹15,000+</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div style="flex:1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+          <div class="filter-row" style="border:none;">
+            <button class="f-btn on">All</button>
+            <button class="f-btn">New In</button>
+            <button class="f-btn">Limited</button>
+            <button class="f-btn">Gift Sets</button>
+          </div>
+          <select style="background:transparent;color:var(--smoke);border:1px solid rgba(184,148,63,.2);padding:8px 16px;font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:2px;cursor:pointer;outline:none;"><option>Featured</option><option>Price Ascending</option><option>Price Descending</option><option>Newest</option></select>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+          <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=500&q=80" alt=""><span class="prod-badge badge-ltd">Limited</span><button class="prod-wish">♡</button></div><div class="prod-info"><div class="prod-family">Les Nocturnes</div><div class="prod-name">Minuit Absolu</div><div class="prod-notes">Oud · Amber · Vetiver</div><div class="prod-bottom"><div class="prod-price">₹14,400</div></div></div></div>
+          <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=500&q=80" alt=""><span class="prod-badge badge-new">New</span><button class="prod-wish">♡</button></div><div class="prod-info"><div class="prod-family">Saisons Secrètes</div><div class="prod-name">La Brume du Matin</div><div class="prod-notes">Fig · White Tea · Neroli</div><div class="prod-bottom"><div class="prod-price">₹12,500</div></div></div></div>
+          <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=500&q=80" alt=""><button class="prod-wish">♡</button></div><div class="prod-info"><div class="prod-family">Jardin de Nuit</div><div class="prod-name">Rose Fantôme</div><div class="prod-notes">Rose · Peach · Musk</div><div class="prod-bottom"><div class="prod-price">₹9,800</div></div></div></div>
+          <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500&q=80" alt=""><span class="prod-badge badge-new">New</span><button class="prod-wish">♡</button></div><div class="prod-info"><div class="prod-family">Les Nocturnes</div><div class="prod-name">Encens Sacré</div><div class="prod-notes">Frankincense · Cedar · Benzoin</div><div class="prod-bottom"><div class="prod-price">₹16,200</div></div></div></div>
+          <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=500&q=80" alt=""><button class="prod-wish">♡</button></div><div class="prod-info"><div class="prod-family">Jardin de Nuit</div><div class="prod-name">Iris Profond</div><div class="prod-notes">Iris · Violet · Cardamom</div><div class="prod-bottom"><div class="prod-price">₹11,200</div></div></div></div>
+          <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=500&q=80" alt=""><button class="prod-wish">♡</button></div><div class="prod-info"><div class="prod-family">Saisons Secrètes</div><div class="prod-name">Crépuscule Doré</div><div class="prod-notes">Saffron · Honey · Sandalwood</div><div class="prod-bottom"><div class="prod-price">₹13,800</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry for the discerning soul.</p></div><div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">All Fragrances</a></li><li><a onclick="goTo('shop')">Les Nocturnes</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li><li><a onclick="goTo('contact')">Contact</a></li></ul></div><div><h5>Service</h5><ul><li><a>Shipping</a></li><li><a>Returns</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE III · FRAGRANCE DETAIL
+══════════════════════ -->
+<div id="page-product" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')" class="active">Boutique</a><a onclick="goTo('gallery')">Atelier</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><span class="nav-icon" onclick="goTo('login')">◈</span><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+  <div class="breadcrumb"><a onclick="goTo('home')">Home</a><span class="bc-sep">›</span><a onclick="goTo('shop')">Boutique</a><span class="bc-sep">›</span><span>Minuit Absolu</span></div>
+
+  <div class="pd-wrap">
+    <div class="pd-gallery-wrap">
+      <div class="pd-thumbs">
+        <div class="pd-thumb on"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=200&q=80" alt=""></div>
+        <div class="pd-thumb"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=200&q=80" alt=""></div>
+        <div class="pd-thumb"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=200&q=80" alt=""></div>
+        <div class="pd-thumb"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=200&q=80" alt=""></div>
+      </div>
+      <div class="pd-main"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=900&q=85" alt="Minuit Absolu"></div>
+    </div>
+    <div class="pd-info">
+      <div class="pd-house">Les Nocturnes · No. 07</div>
+      <h1 class="pd-title">Minuit<br>Absolu</h1>
+      <p class="pd-sub">Eau de Parfum · An Oriental Woody composition</p>
+      <div class="pd-price-row"><span class="pd-price">₹14,400</span><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:var(--gold);border:1px solid rgba(184,148,63,.3);padding:5px 12px;text-transform:uppercase;">Limited Edition</span></div>
+
+      <div class="notes-bar">
+        <div class="note-item"><span class="note-icon">🌿</span><span class="note-type">Top</span><span class="note-name">Black Pepper, Elemi</span></div>
+        <div class="note-item"><span class="note-icon">🌹</span><span class="note-type">Heart</span><span class="note-name">Rose Absolue, Oud</span></div>
+        <div class="note-item"><span class="note-icon">🪵</span><span class="note-type">Base</span><span class="note-name">Amber, Vetiver, Musk</span></div>
+      </div>
+
+      <div class="pd-div"></div>
+
+      <p style="font-size:14px;color:var(--smoke);line-height:1.9;font-weight:300;max-width:440px;">Minuit Absolu is a study in darkness and warmth — an oud-forward fragrance anchored in aged Laotian wood, softened by Bulgarian rose absolue, and lifted on a trail of black amber. Best worn after sundown, when the world grows still.</p>
+
+      <div class="pd-div"></div>
+
+      <div style="margin-bottom:22px;">
+        <span class="form-label">Volume</span>
+        <div class="sz-row">
+          <button class="sz-b">30ml</button>
+          <button class="sz-b on">50ml</button>
+          <button class="sz-b">100ml</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <span class="form-label">Finish</span>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <div style="padding:10px 20px;border:1px solid var(--gold);background:rgba(184,148,63,.06);cursor:pointer;font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:2px;color:var(--gold);">Crystal Flacon</div>
+          <div style="padding:10px 20px;border:1px solid rgba(184,148,63,.2);cursor:pointer;font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:2px;color:var(--smoke);">Travel Spray</div>
+        </div>
+      </div>
+
+      <div class="add-row">
+        <div class="qty-ctrl"><button class="q-btn">−</button><input class="q-val" type="text" value="1" readonly><button class="q-btn">+</button></div>
+        <button class="btn-fill" style="flex:1;padding:16px;" onclick="goTo('cart')">Add to Bag</button>
+        <button style="width:50px;height:50px;border:1px solid rgba(184,148,63,.2);background:transparent;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--gold);">♡</button>
+      </div>
+
+      <div class="spec-accord">
+        <div class="accord-item"><div class="accord-head">Composition ✦<span>+</span></div><div class="accord-body">Crafted by master parfumeur Antoine Leroux over four years. The oud at the heart is sourced from a family-run distillery in Laos, aged for a minimum of twelve years before maceration.</div></div>
+        <div class="accord-item"><div class="accord-head">The Flacon ✦<span>+</span></div><div class="accord-body">Hand-blown in Murano, each crystal flacon is individually numbered. The stopper is hand-turned from sustainably sourced ebony, fitted with a 24-carat gold-leaf collar.</div></div>
+        <div class="accord-item"><div class="accord-head">Delivery & Gifting ✦<span>+</span></div><div class="accord-body">Delivered in a lacquered keepsake box with complimentary calligraphed card, gold satin ribbon, and a sample of three AURORE fragrances. Ships within 3–5 working days.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-cream">
+    <span class="label">You May Also Adore</span>
+    <div class="prod-grid-4">
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=500&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Saisons Secrètes</div><div class="prod-name">La Brume du Matin</div><div class="prod-notes">Fig · White Tea · Neroli</div><div class="prod-bottom"><div class="prod-price">₹12,500</div></div></div></div>
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=500&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Jardin de Nuit</div><div class="prod-name">Rose Fantôme</div><div class="prod-notes">Rose · Peach · Musk</div><div class="prod-bottom"><div class="prod-price">₹9,800</div></div></div></div>
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Les Nocturnes</div><div class="prod-name">Encens Sacré</div><div class="prod-notes">Frankincense · Cedar</div><div class="prod-bottom"><div class="prod-price">₹16,200</div></div></div></div>
+      <div class="prod-card" onclick="goTo('product')"><div class="prod-img"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=500&q=80" alt=""></div><div class="prod-info"><div class="prod-family">Jardin de Nuit</div><div class="prod-name">Iris Profond</div><div class="prod-notes">Iris · Violet · Cardamom</div><div class="prod-bottom"><div class="prod-price">₹11,200</div></div></div></div>
+    </div>
+  </div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry.</p></div><div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">All Fragrances</a></li></ul></div><div><h5>Service</h5><ul><li><a>Gifting</a></li><li><a>Returns</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE IV · BAG
+══════════════════════ -->
+<div id="page-cart" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a><a onclick="goTo('gallery')">Atelier</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><span class="nav-icon" onclick="goTo('login')">◈</span><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+
+  <div style="background:var(--plum);padding:56px 80px;">
+    <span class="label">Your Selection</span>
+    <h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:64px;color:var(--champagne);">Your Bag <span style="font-size:28px;color:var(--gold);">(2 items)</span></h1>
+  </div>
+
+  <div style="padding:64px 80px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:start;">
+    <div>
+      <div class="cart-item">
+        <div class="cart-img-w"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=200&q=80" alt=""></div>
+        <div style="flex:1;">
+          <div class="c-name">Minuit Absolu</div>
+          <div class="c-meta">Les Nocturnes · 50ml EDP · Crystal Flacon · Limited Edition</div>
+          <div class="c-price">₹14,400</div>
+          <div class="qty-ctrl"><button class="q-btn">−</button><input class="q-val" type="text" value="1" readonly><button class="q-btn">+</button></div>
+        </div>
+        <span style="font-size:20px;color:rgba(184,148,63,.4);cursor:pointer;">×</span>
+      </div>
+      <div class="cart-item">
+        <div class="cart-img-w"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=200&q=80" alt=""></div>
+        <div style="flex:1;">
+          <div class="c-name">La Brume du Matin</div>
+          <div class="c-meta">Saisons Secrètes · 30ml EDP · Travel Spray</div>
+          <div class="c-price">₹6,800</div>
+          <div class="qty-ctrl"><button class="q-btn">−</button><input class="q-val" type="text" value="1" readonly><button class="q-btn">+</button></div>
+        </div>
+        <span style="font-size:20px;color:rgba(184,148,63,.4);cursor:pointer;">×</span>
+      </div>
+
+      <div style="margin-top:32px;border:1px solid rgba(184,148,63,.12);padding:24px;display:flex;gap:16px;align-items:flex-start;background:rgba(184,148,63,.03);">
+        <span style="font-size:22px;">🎁</span>
+        <div>
+          <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:16px;margin-bottom:6px;">Complimentary Gift Wrapping</p>
+          <p style="font-size:13px;color:var(--smoke);font-weight:300;line-height:1.6;">All AURORE orders are wrapped in gold-embossed tissue and presented in our signature lacquered box. Add a calligraphed message card at no extra charge.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="order-box">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--champagne);margin-bottom:24px;">Order Summary</h3>
+        <div class="order-row"><span style="color:rgba(232,217,181,.4);">Subtotal</span><span>₹21,200</span></div>
+        <div class="order-row"><span style="color:rgba(232,217,181,.4);">Shipping</span><span style="color:var(--gold);">Complimentary</span></div>
+        <div class="order-row"><span style="color:rgba(232,217,181,.4);">Gift Wrapping</span><span style="color:var(--gold);">Complimentary</span></div>
+        <div class="order-row total" style="color:var(--champagne);"><span>Total</span><span>₹21,200</span></div>
+      </div>
+      <div style="padding:20px;border:1px solid rgba(184,148,63,.12);border-top:none;background:rgba(45,11,31,.03);">
+        <input class="form-input" placeholder="GIFT OR PROMO CODE" style="font-family:'IM Fell English SC',serif;letter-spacing:3px;font-size:11px;margin-bottom:10px;">
+        <button style="width:100%;padding:12px;background:transparent;color:var(--gold);border:1px solid rgba(184,148,63,.25);font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;cursor:pointer;text-transform:uppercase;">Apply Code</button>
+      </div>
+      <button class="btn-fill" style="width:100%;padding:16px;margin-top:14px;" onclick="goTo('checkout')">Proceed to Checkout</button>
+      <button class="btn-gold" style="width:100%;padding:14px;margin-top:10px;" onclick="goTo('shop')">Continue Shopping</button>
+    </div>
+  </div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry.</p></div><div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">All Fragrances</a></li></ul></div><div><h5>Service</h5><ul><li><a>Gifting</a></li><li><a>Returns</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE V · CHECKOUT
+══════════════════════ -->
+<div id="page-checkout" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+
+  <div class="steps-bar">
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div>Your Bag</div>
+      <div class="step done"><div class="step-num">II</div>Details</div>
+      <div class="step"><div class="step-num">III</div>Payment</div>
+      <div class="step"><div class="step-num">IV</div>Confirmation</div>
+    </div>
+  </div>
+
+  <div style="padding:64px 80px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:start;">
+    <div>
+      <div style="border:1px solid rgba(184,148,63,.1);padding:36px;margin-bottom:20px;">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;margin-bottom:24px;">Contact & Delivery</h3>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Ananya"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Krishnan"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="ananya@example.com"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" placeholder="+91 99000 12345"></div>
+        <div class="form-group"><label class="form-label">Delivery Address</label><input class="form-input" placeholder="Building, Street"></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">City</label><input class="form-input" placeholder="Chennai"></div>
+          <div class="form-group"><label class="form-label">PIN Code</label><input class="form-input" placeholder="600001"></div>
+        </div>
+        <div class="form-group"><label class="form-label">State</label><select class="form-input"><option>Tamil Nadu</option><option>Karnataka</option><option>Maharashtra</option><option>Delhi</option></select></div>
+        <div class="form-group"><label class="form-label">Gift Message (Optional)</label><textarea class="form-input" rows="3" placeholder="A personal note to accompany your order…"></textarea></div>
+      </div>
+
+      <div style="border:1px solid rgba(184,148,63,.1);padding:36px;">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;margin-bottom:24px;">Payment</h3>
+        <div style="display:flex;gap:0;margin-bottom:28px;" class="filter-row">
+          <button class="f-btn on">Card</button>
+          <button class="f-btn">UPI</button>
+          <button class="f-btn">Net Banking</button>
+        </div>
+        <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" placeholder="•••• •••• •••• ••••"></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" placeholder="MM / YY"></div>
+          <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="•••"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Name on Card</label><input class="form-input" placeholder="As printed on card"></div>
+      </div>
+    </div>
+
+    <div style="position:sticky;top:80px;">
+      <div class="order-box">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--champagne);margin-bottom:20px;">Your Order</h3>
+        <div style="display:flex;gap:12px;margin-bottom:14px;"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=100&q=80" style="width:60px;height:72px;object-fit:cover;"><div><p style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;">Minuit Absolu</p><p style="font-size:11px;color:rgba(232,217,181,.35);font-family:'IM Fell English SC',serif;letter-spacing:1px;">50ml · Crystal</p><p style="font-size:14px;color:var(--champagne);margin-top:4px;">₹14,400</p></div></div>
+        <div style="display:flex;gap:12px;margin-bottom:20px;"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=100&q=80" style="width:60px;height:72px;object-fit:cover;"><div><p style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;">La Brume du Matin</p><p style="font-size:11px;color:rgba(232,217,181,.35);font-family:'IM Fell English SC',serif;letter-spacing:1px;">30ml · Travel</p><p style="font-size:14px;color:var(--champagne);margin-top:4px;">₹6,800</p></div></div>
+        <div class="order-row"><span style="color:rgba(232,217,181,.4);">Subtotal</span><span>₹21,200</span></div>
+        <div class="order-row"><span style="color:rgba(232,217,181,.4);">Delivery</span><span style="color:var(--gold);">Complimentary</span></div>
+        <div class="order-row total" style="color:var(--champagne);"><span>Total</span><span>₹21,200</span></div>
+      </div>
+      <button class="btn-fill" style="width:100%;padding:16px;margin-top:14px;" onclick="alert('Order confirmed. Your AURORE parcels are being lovingly prepared. You will receive a dispatch note by email.')">Place Order</button>
+    </div>
+  </div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum</span><p class="foot-desc">Crafting olfactory poetry.</p></div><div><h5>Support</h5><ul><li><a>Returns</a></li><li><a>FAQs</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li></ul></div><div><h5>Contact</h5><ul><li><a onclick="goTo('contact')">Get in Touch</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE VI · ATELIER / GALLERY
+══════════════════════ -->
+<div id="page-gallery" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a><a onclick="goTo('gallery')" class="active">Atelier</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><span class="nav-icon" onclick="goTo('login')">◈</span><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+
+  <div style="background:var(--plum);padding:80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+    <div>
+      <span class="label">The Atelier</span>
+      <h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:80px;color:var(--champagne);line-height:.95;">Where<br>Scent<br>is Born.</h1>
+    </div>
+    <p style="font-size:15px;color:rgba(232,217,181,.45);line-height:1.9;font-weight:300;">Step inside the AURORE atelier. These images document the rare, unhurried process of perfume making — from the jasmine fields of Grasse to the final crystal stopper being placed by hand in our Mumbai dispatch room.</p>
+  </div>
+
+  <div style="padding:48px 80px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;">
+      <div class="filter-row">
+        <button class="f-btn on">All</button>
+        <button class="f-btn">Ingredients</button>
+        <button class="f-btn">Composition</button>
+        <button class="f-btn">Flacons</button>
+        <button class="f-btn">Behind the Scenes</button>
+      </div>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item tall"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=600&q=80" alt="" style="aspect-ratio:auto;min-height:500px;"><div class="gal-over"><span class="gal-lbl">The Oud Maceration</span></div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=500&q=80" alt="" style="aspect-ratio:1;"><div class="gal-over"><span class="gal-lbl">Crystal Flacons</span></div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=500&q=80" alt="" style="aspect-ratio:1;"><div class="gal-over"><span class="gal-lbl">Grasse Jasmine</span></div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500&q=80" alt="" style="aspect-ratio:1;"><div class="gal-over"><span class="gal-lbl">The Atelier</span></div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=500&q=80" alt="" style="aspect-ratio:1;"><div class="gal-over"><span class="gal-lbl">Rose Absolue</span></div></div>
+      <div class="gal-item tall"><img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=600&q=80" alt="" style="aspect-ratio:auto;min-height:500px;"><div class="gal-over"><span class="gal-lbl">Jardin de Nuit</span></div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=500&q=80" alt="" style="aspect-ratio:1;"><div class="gal-over"><span class="gal-lbl">Bottling Line</span></div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500&q=80" alt="" style="aspect-ratio:1;"><div class="gal-over"><span class="gal-lbl">Gift Wrapping</span></div></div>
+    </div>
+  </div>
+
+  <div class="cta-strip"><h2>Touched by what you see? <em>Experience it.</em></h2><button class="btn-gold" onclick="goTo('shop')">Visit the Boutique</button></div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry.</p></div><div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">All Fragrances</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li></ul></div><div><h5>Contact</h5><ul><li><a onclick="goTo('contact')">Write to Us</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE VII · MAISON / ABOUT
+══════════════════════ -->
+<div id="page-about" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a><a onclick="goTo('gallery')">Atelier</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><a onclick="goTo('about')" style="color:var(--gold);font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;cursor:pointer;text-decoration:none;padding:8px 16px;border-bottom:1px solid rgba(184,148,63,.3);">Maison</a><span class="nav-icon" onclick="goTo('login')">◈</span><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+
+  <div class="about-split">
+    <div class="about-vis"><img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=900&q=85" alt="AURORE Atelier"></div>
+    <div class="about-text" style="position:relative;overflow:hidden;">
+      <div class="big-letter">A</div>
+      <span class="label">Our Origin</span>
+      <h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:80px;color:var(--champagne);line-height:.95;position:relative;z-index:1;margin-bottom:28px;">Born in<br>Grasse.<br><span style="color:var(--gold);">Worn in</span><br>India.</h1>
+      <p style="font-size:14px;color:rgba(232,217,181,.5);line-height:1.9;font-weight:300;max-width:420px;position:relative;z-index:1;">In 1998, master parfumeur Isabelle Moreau left her post at a storied Paris house and travelled to India — drawn by the jasmine fields of Madurai and the sandalwood forests of Mysore. In a small laboratory in Grasse, she began composing fragrances that wed French rigour with Indian soul. AURORE was born.</p>
+      <div style="display:flex;gap:40px;margin-top:36px;position:relative;z-index:1;">
+        <div><strong style="font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:var(--gold);display:block;">1998</strong><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:rgba(232,217,181,.3);text-transform:uppercase;display:block;margin-top:4px;">Founded</span></div>
+        <div><strong style="font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:var(--gold);display:block;">48</strong><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:rgba(232,217,181,.3);text-transform:uppercase;display:block;margin-top:4px;">Compositions</span></div>
+        <div><strong style="font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:var(--gold);display:block;">12</strong><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:3px;color:rgba(232,217,181,.3);text-transform:uppercase;display:block;margin-top:4px;">Countries</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-cream">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <div>
+        <span class="label">The Craft</span>
+        <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;line-height:1.05;margin-bottom:24px;">Patience as<br>a Philosophy</h2>
+        <p style="font-size:15px;color:var(--smoke);line-height:1.9;font-weight:300;margin-bottom:20px;">No AURORE fragrance is composed in less than three years. We believe that a great perfume, like a great wine, requires time — time for the accords to marry, for the heart to emerge from the top notes, for the parfumeur's original vision to reveal itself fully.</p>
+        <p style="font-size:15px;color:var(--smoke);line-height:1.9;font-weight:300;">Our raw materials are never synthetic substitutes. Each ingredient — from the Turkish rose absolue to the Haitian vetiver — is sourced directly from the farm, traceable, and paid at above fair-trade rates.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=80" style="width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(10%);">
+        <img src="https://images.unsplash.com/photo-1616604426203-7d789d0a5ae6?w=400&q=80" style="width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(10%);margin-top:40px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="section section-mid">
+    <span class="label" style="color:var(--gold);">The Artisans</span>
+    <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;color:var(--champagne);line-height:1.05;margin-bottom:56px;">The People<br>Behind the Poetry</h2>
+    <div class="prod-grid-3">
+      <div style="background:var(--plum);overflow:hidden;border:1px solid rgba(184,148,63,.1);">
+        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=500&q=80" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(25%) brightness(.75);">
+        <div style="padding:28px;"><div style="font-family:'Playfair Display',serif;font-style:italic;font-size:26px;color:var(--champagne);margin-bottom:4px;">Isabelle Moreau</div><div style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">Founder & Master Parfumeur</div><p style="font-size:13px;color:rgba(232,217,181,.4);font-weight:300;line-height:1.7;">Trained in Grasse. Inspired by India. Isabelle has composed every AURORE fragrance personally over 25 years.</p></div>
+      </div>
+      <div style="background:var(--plum);overflow:hidden;border:1px solid rgba(184,148,63,.1);">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(25%) brightness(.75);">
+        <div style="padding:28px;"><div style="font-family:'Playfair Display',serif;font-style:italic;font-size:26px;color:var(--champagne);margin-bottom:4px;">Siddharth Nair</div><div style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">Head of Sourcing & Materials</div><p style="font-size:13px;color:rgba(232,217,181,.4);font-weight:300;line-height:1.7;">Former botanist who now travels twelve countries a year in search of the world's rarest and finest raw materials.</p></div>
+      </div>
+      <div style="background:var(--plum);overflow:hidden;border:1px solid rgba(184,148,63,.1);">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=500&q=80" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(25%) brightness(.75);">
+        <div style="padding:28px;"><div style="font-family:'Playfair Display',serif;font-style:italic;font-size:26px;color:var(--champagne);margin-bottom:4px;">Marco Bellini</div><div style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">Master Glassblower · Murano</div><p style="font-size:13px;color:rgba(232,217,181,.4);font-weight:300;line-height:1.7;">Fourth-generation Murano glassblower. Every AURORE crystal flacon passes through Marco's hands before dispatch.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip"><h2>Discover what we<br>have crafted <em>for you.</em></h2><button class="btn-gold" onclick="goTo('shop')">Enter the Boutique</button></div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry for the discerning soul.</p><div class="foot-social"><div class="s-btn">◈</div><div class="s-btn">✦</div><div class="s-btn">◉</div></div></div><div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">All Fragrances</a></li><li><a onclick="goTo('shop')">Gift Sets</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li><li><a onclick="goTo('gallery')">Atelier</a></li><li><a onclick="goTo('contact')">Contact</a></li></ul></div><div><h5>Service</h5><ul><li><a>Fragrance Guide</a></li><li><a>Returns</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE VIII · CONTACT
+══════════════════════ -->
+<div id="page-contact" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a><a onclick="goTo('gallery')">Atelier</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><a onclick="goTo('about')" style="color:rgba(232,217,181,.45);font-family:'IM Fell English SC',serif;font-size:10px;letter-spacing:3px;cursor:pointer;text-decoration:none;padding:8px 16px;">Maison</a><span class="nav-icon" onclick="goTo('login')">◈</span><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+
+  <div class="contact-split">
+    <div>
+      <span class="label">Correspondence</span>
+      <h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:80px;color:var(--champagne);line-height:.95;margin-bottom:24px;">We would<br>love to <span style="color:var(--gold);">hear<br>from you.</span></h1>
+      <p style="font-size:14px;color:rgba(232,217,181,.4);line-height:1.9;font-weight:300;margin-bottom:48px;">Whether you seek a personal fragrance consultation, wish to discuss a bespoke commission, or simply have a question about an order — we respond to every message with the care and attention we give to our compositions.</p>
+
+      <div class="store-entry"><div class="store-icon">◉</div><div><h4>Telephone</h4><p>+91 22 4001 7890<br>Monday – Saturday, 10AM – 7PM IST</p></div></div>
+      <div class="store-entry"><div class="store-icon">✉</div><div><h4>Email</h4><p>bonjour@aurore.in<br>commandes@aurore.in</p></div></div>
+      <div class="store-entry"><div class="store-icon">◈</div><div><h4>Boutique</h4><p>14, Nepean Sea Road<br>Mumbai – 400 006, Maharashtra</p></div></div>
+      <div class="store-entry" style="border:none;"><div class="store-icon">✦</div><div><h4>Opening Hours</h4><p>Tuesday – Sunday: 11AM – 8PM<br>Monday: By appointment</p></div></div>
+    </div>
+
+    <div>
+      <div style="border:1px solid rgba(184,148,63,.15);padding:40px;">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;font-size:26px;color:var(--champagne);margin-bottom:28px;">Write to Us</h3>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label form-label-d">Name</label><input class="form-input form-input-d" placeholder="Your name"></div>
+          <div class="form-group"><label class="form-label form-label-d">Phone</label><input class="form-input form-input-d" placeholder="+91 …"></div>
+        </div>
+        <div class="form-group"><label class="form-label form-label-d">Email</label><input class="form-input form-input-d" type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label form-label-d">Subject</label><select class="form-input form-input-d"><option>Order Enquiry</option><option>Fragrance Consultation</option><option>Bespoke Commission</option><option>Wholesale & Retail</option><option>Press & Media</option><option>General</option></select></div>
+        <div class="form-group"><label class="form-label form-label-d">Message</label><textarea class="form-input form-input-d" rows="5" placeholder="Your message…"></textarea></div>
+        <button class="btn-gold" style="width:100%;" onclick="alert('Thank you for writing to us. We will respond within 24 hours.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="foot-ornament">◆ ◇ ◆</div><div class="foot-grid"><div><div class="foot-logo">Aurore</div><span class="foot-tagline">Maison de Parfum · Est. 1998</span><p class="foot-desc">Crafting olfactory poetry.</p><div class="foot-social"><div class="s-btn">◈</div><div class="s-btn">✦</div><div class="s-btn">◉</div></div></div><div><h5>Boutique</h5><ul><li><a onclick="goTo('shop')">All Fragrances</a></li></ul></div><div><h5>Maison</h5><ul><li><a onclick="goTo('about')">Our Story</a></li><li><a onclick="goTo('gallery')">Atelier</a></li></ul></div><div><h5>Service</h5><ul><li><a>Returns</a></li><li><a>FAQs</a></li></ul></div></div><div class="foot-bottom"><p>© 2025 Maison AURORE. All rights reserved.</p></div></footer>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE IX · SIGN IN
+══════════════════════ -->
+<div id="page-login" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1590156562745-5a05e3a82bd3?w=900&q=85" alt="">
+      <div class="auth-over">
+        <h2>Welcome<br>back to <em>Aurore.</em></h2>
+        <p>Your personal fragrance cabinet, order history, and exclusive early access all await within.</p>
+      </div>
+    </div>
+    <div class="auth-form-panel">
+      <div style="max-width:380px;width:100%;">
+        <span class="label">Members</span>
+        <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;line-height:1;margin-bottom:6px;">Sign In</h2>
+        <p style="font-size:14px;color:var(--smoke);font-weight:300;margin-bottom:36px;">Not yet a member? <a onclick="goTo('register')" style="color:var(--gold);cursor:pointer;font-weight:400;">Register here →</a></p>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label" style="display:flex;justify-content:space-between;text-transform:none;letter-spacing:0;font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;"><span>Password</span><a style="color:var(--gold);cursor:pointer;font-weight:normal;font-family:'Raleway',sans-serif;font-size:12px;letter-spacing:0;text-transform:none;">Forgotten?</a></label><input class="form-input" type="password" placeholder="Your password"></div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;margin-bottom:28px;color:var(--smoke);font-weight:300;"><input type="checkbox" style="accent-color:var(--gold);"> Stay signed in for 30 days</label>
+        <button class="btn-fill" style="width:100%;padding:16px;" onclick="alert('Welcome back. Redirecting to your cabinet.')">Sign In</button>
+        <div style="display:flex;align-items:center;gap:16px;margin:20px 0;"><div style="flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(184,148,63,.2),transparent);"></div><span style="font-family:'IM Fell English SC',serif;font-size:9px;letter-spacing:4px;color:rgba(184,148,63,.4);">or</span><div style="flex:1;height:1px;background:linear-gradient(to right,rgba(184,148,63,.2),transparent);"></div></div>
+        <button class="btn-gold" style="width:100%;padding:14px;">Continue with Google</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════
+     PAGE X · REGISTER
+══════════════════════ -->
+<div id="page-register" class="page">
+  <nav>
+    <div class="nav-links"><a onclick="goTo('home')">Home</a><a onclick="goTo('shop')">Boutique</a></div>
+    <div class="nav-logo" onclick="goTo('home')"><div class="lg-main">Aurore</div><span class="lg-sub">Maison de Parfum · Since 1998</span></div>
+    <div class="nav-right"><span class="nav-bag" onclick="goTo('cart')">Bag · 2</span></div>
+  </nav>
+  <div class="auth-wrap">
+    <div class="auth-form-panel" style="order:1;">
+      <div style="max-width:420px;width:100%;">
+        <span class="label">Create Account</span>
+        <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:52px;line-height:1;margin-bottom:6px;">Become a<br>Member</h2>
+        <p style="font-size:14px;color:var(--smoke);font-weight:300;margin-bottom:36px;">Already registered? <a onclick="goTo('login')" style="color:var(--gold);cursor:pointer;font-weight:400;">Sign in →</a></p>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Ananya"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Krishnan"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" placeholder="+91 99000 12345"></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Minimum 8 characters"></div>
+          <div class="form-group"><label class="form-label">Confirm</label><input class="form-input" type="password" placeholder="Repeat password"></div>
+        </div>
+        <div style="margin:20px 0;display:flex;flex-direction:column;gap:12px;">
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;cursor:pointer;line-height:1.6;color:var(--smoke);font-weight:300;"><input type="checkbox" style="accent-color:var(--gold);margin-top:2px;"> I agree to AURORE's <a style="color:var(--gold);">Terms & Privacy Policy</a></label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;color:var(--smoke);font-weight:300;"><input type="checkbox" checked style="accent-color:var(--gold);"> Receive first access to new collections & private events</label>
+        </div>
+        <button class="btn-fill" style="width:100%;padding:16px;" onclick="alert('Welcome to Maison AURORE. Please verify your email to complete registration.')">Create My Account</button>
+      </div>
+    </div>
+    <div class="auth-visual" style="order:2;">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=900&q=85" alt="">
+      <div class="auth-over">
+        <h2>Enter the<br><em>Inner Circle.</em></h2>
+        <p>Members receive private previews of new compositions, invitations to atelier events, and complimentary samples with every order.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// Crosshair cursor
+const cur = document.getElementById('cur');
+const dot = document.querySelector('.cur-dot');
+document.addEventListener('mousemove', e => {
+  cur.style.left = (e.clientX - 16) + 'px';
+  cur.style.top  = (e.clientY - 16) + 'px';
+  dot.style.left = e.clientX + 'px';
+  dot.style.top  = e.clientY + 'px';
+});
+
+// Page navigation
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('#pg-nav button').forEach(b => {
+    b.classList.remove('cur');
+    if (b.getAttribute('onclick') === `goTo('${page}')`) b.classList.add('cur');
+  });
+}
+
+// Interactives
+document.querySelectorAll('.sz-b:not([disabled])').forEach(b => {
+  b.addEventListener('click', function() {
+    this.closest('.sz-row')?.querySelectorAll('.sz-b').forEach(x => x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+document.querySelectorAll('.f-btn').forEach(b => {
+  b.addEventListener('click', function() {
+    this.closest('.filter-row')?.querySelectorAll('.f-btn').forEach(x => x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+document.querySelectorAll('.scent-tag').forEach(t => {
+  t.addEventListener('click', function() { this.classList.toggle('on'); });
+});
+document.querySelectorAll('.pd-thumb').forEach(t => {
+  t.addEventListener('click', function() {
+    this.closest('.pd-thumbs')?.querySelectorAll('.pd-thumb').forEach(x => x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+document.querySelectorAll('.accord-head').forEach(h => {
+  h.addEventListener('click', function() {
+    const body = this.nextElementSibling;
+    const isOpen = body.style.display === 'block';
+    this.closest('.spec-accord').querySelectorAll('.accord-body').forEach(b => b.style.display = 'none');
+    this.closest('.spec-accord').querySelectorAll('.accord-head span').forEach(s => s.textContent = '+');
+    if (!isOpen) { body.style.display = 'block'; this.querySelector('span').textContent = '−'; }
+  });
+});
+</script>
+</body>
+</html>
